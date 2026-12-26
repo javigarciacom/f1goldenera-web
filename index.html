@@ -9,7 +9,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23d52b15'/%3E%3Ctext x='7' y='47' font-size='42' font-family='Arial' font-weight='900' font-style='italic' fill='white'%3E27%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=40" />
+    <link rel="stylesheet" href="style.css?v=42" />
   </head>
   <body>
     <aside id="grid67" role="status" hidden>Preparando la parrilla histórica…</aside>
@@ -37,6 +37,11 @@
       <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6" /></symbol>
     </svg>
     <canvas id="view"></canvas>
+    <div id="cover-flag" aria-hidden="true"></div>
+    <aside id="graphics-status" role="status" hidden>
+      Se ha interrumpido la imagen. Intentando recuperar los gráficos…
+      <button type="button" hidden>Recargar el juego</button>
+    </aside>
     <section id="replay" aria-label="Reproducción de la carrera" hidden>
       <div class="replay-header">
         <button data-replay="back" title="Volver (Esc)">‹ Volver</button>
@@ -146,6 +151,7 @@
         <strong id="current"></strong>
         <small>Última <span id="last"></span></small>
         <small>Mejor <span id="best"></span></small>
+        <div id="rain" hidden></div>
       </div>
       <div id="pb" class="tile"></div>
       <div id="signal" role="img" aria-label="Semáforo de salida" hidden>
@@ -160,6 +166,7 @@
         <div id="corner"></div>
       </div>
       <div id="speed">
+        <span id="front-limit" aria-hidden="true">Límite delantero</span>
         <div><b id="kmh"></b> KM/H <strong id="gear"></strong></div>
         <div class="rev"><div></div></div>
       </div>
@@ -210,6 +217,6 @@
     <section id="intro" hidden>
       <video playsinline></video><button data-act="back">Volver al menú ×</button>
     </section>
-    <script type="module" src="js/main.js?v=45"></script>
+    <script type="module" src="js/main.js?v=47"></script>
   </body>
 </html>

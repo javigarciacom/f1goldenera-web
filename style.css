@@ -83,6 +83,40 @@ main,
   display: block;
   touch-action: none;
 }
+/* The wipe sits behind the programme, leaving navigation and orbit live. */
+#cover-flag {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#cover-flag[class]::before {
+  content: '';
+  position: absolute;
+  inset: 0 -9vh 0 calc(43% - 9vh);
+  background:
+    linear-gradient(105deg, #0004, transparent 38%, #fff2 54%, transparent 72%, #0003),
+    conic-gradient(var(--paper) 25%, var(--ink) 0 50%, var(--paper) 0 75%, var(--ink) 0)
+      center / clamp(70px, 16vh, 154px) clamp(70px, 16vh, 154px);
+  border-inline: .65vh solid var(--red);
+  transform: skewX(-9deg);
+}
+@media (max-width: 799px), (max-height: 479px) {
+  #cover-flag[class]::before { left: -9vh; }
+}
+#cover-flag.enter::before { animation: flag-in 310ms cubic-bezier(.36,.1,.7,.9) both; }
+#cover-flag.leave::before { animation: flag-out 340ms cubic-bezier(.3,.1,.64,.9) both; }
+#cover-flag.enter ~ #menu #plate { opacity: 0; transition: opacity 140ms; }
+#cover-flag.leave ~ #menu #plate { animation: plate-in 200ms 120ms both; }
+@keyframes flag-in {
+  from { transform: translateX(100%) skewX(-9deg); }
+}
+@keyframes flag-out {
+  to { transform: translateX(-100%) skewX(-9deg); }
+}
+@keyframes plate-in {
+  from { opacity: 0; }
+}
 .stripe {
   display: inline-block;
   width: 4.5em;
@@ -223,6 +257,31 @@ h3,
   width: auto;
   min-width: 12em;
 }
+#front-limit {
+  position: absolute;
+  bottom: calc(100% + .32em);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  padding: .38em .75em;
+  background: #111b26ed;
+  border-radius: 4px;
+  color: #ffcd67;
+  font: .9em Grid, sans-serif;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 65ms linear;
+}
+#front-limit::before {
+  content: '';
+  width: .68em;
+  height: .88em;
+  border-inline: .28em solid;
+  background: linear-gradient(currentColor, currentColor) center / 100% .12em no-repeat;
+}
 #kmh {
   font-size: 3.28em;
   vertical-align: baseline;
@@ -260,12 +319,12 @@ h3,
 }
 #debug {
   position: fixed;
-  top: 33%;
+  top: 48%;
+  transform: translateY(-50%);
   left: 2%;
-  color: white;
-  background: #000a;
-  padding: 12px;
-  font-size: 12px;
+  width: min(320px, 48vw, 65vh);
+  background: #101b26ed;
+  border-radius: 5px;
   pointer-events: none;
 }
 #touch {
@@ -636,6 +695,27 @@ input[type='range'] {
   gap: .75rem;
 }
 .conditions label { gap: .4em; }
+.forecast {
+  margin: .35em 0;
+  color: var(--blue);
+  font-size: .92em;
+  font-weight: 600;
+}
+#rain {
+  color: #a7e6ff;
+  font-size: .83em;
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+#rain.storm { color: #ffcb54; }
+.overview #rain {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background: #111b26eb;
+  padding: .3em .65em;
+}
 .conditions select { flex: 1; min-width: 0; width: auto; }
 @media (max-width: 390px), (min-width: 800px) and (max-width: 1020px) {
   .conditions { gap: .45rem; }
@@ -824,6 +904,10 @@ td small {
   th {
     padding: 0.27em;
   }
+}
+@media (max-width: 799px) and (min-height: 480px) {
+  #sheet.config:has([data-key-pref="climate"]) { gap: .85vh; padding-bottom: 1vh; }
+  #sheet.config:has([data-key-pref="climate"]) .mapcard svg { height: min(6rem, 8vh); }
 }
 @media (max-width: 799px), (max-height: 479px) {
   main:before {
@@ -1574,7 +1658,8 @@ td small {
 #signal[data-flag="AUT"] { --flag:linear-gradient(#d61a23 33%,#fff 33% 66%,#d61a23 66%); }
 #signal[data-flag="SWE"] { --flag:linear-gradient(90deg,transparent 32%,#ffca24 32% 44%,transparent 44%),linear-gradient(#16659a 40%,#ffca24 40% 60%,#16659a 60%); }
 
-#grid67 {
+#graphics-status button { margin: 1rem auto; }
+#graphics-status, #grid67 {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -1584,6 +1669,7 @@ td small {
   padding-top: 46vh;
   font: 600 1.1rem system-ui;
 }
+#graphics-status { z-index: 200; }
 #signal[data-flag="ARG"] { --flag:radial-gradient(circle,#f3bd35 10%,transparent 11%),linear-gradient(#73bcdf 33%,#fff 33% 67%,#73bcdf 67%); }
 #signal[data-flag="HUN"] { --flag:linear-gradient(#c43245 33%,#fff 33% 67%,#3c7249 67%); }
 #signal[data-flag="POR"] { --flag:radial-gradient(circle at 40% 50%,#f3bd35 12%,transparent 13%),linear-gradient(90deg,#147234 40%,#db2922 40%); }

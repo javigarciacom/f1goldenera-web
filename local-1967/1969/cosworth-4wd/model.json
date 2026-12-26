@@ -1,0 +1,59 @@
+{
+  "id": "1969/cosworth-4wd",
+  "year": 1969,
+  "eye": [
+    -0.0001,
+    0.696,
+    -0.1023
+  ],
+  "wheels": {
+    "FL": {
+      "centre": [
+        -0.7784,
+        0.2998,
+        -1.1189
+      ],
+      "radius": 0.2998,
+      "width": 0.2949,
+      "xz_source": "mesh_symmetry",
+      "mesh_local": false,
+      "ground_residual": 0
+    },
+    "FR": {
+      "centre": [
+        0.7784,
+        0.2998,
+        -1.1189
+      ],
+      "radius": 0.2998,
+      "width": 0.2947,
+      "xz_source": "mesh_symmetry",
+      "mesh_local": false,
+      "ground_residual": 0
+    },
+    "RL": {
+      "centre": [
+        -0.7774,
+        0.2998,
+        1.1189
+      ],
+      "radius": 0.2998,
+      "width": 0.2916,
+      "xz_source": "mesh_symmetry",
+      "mesh_local": false,
+      "ground_residual": 0
+    },
+    "RR": {
+      "centre": [
+        0.7774,
+        0.2998,
+        1.1189
+      ],
+      "radius": 0.2998,
+      "width": 0.2916,
+      "xz_source": "mesh_symmetry",
+      "mesh_local": false,
+      "ground_residual": 0
+    }
+  }
+}
