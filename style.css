@@ -1316,17 +1316,22 @@ td small {
   }
 }
 
-.records ol {
+.records ol, .lap-list {
+  list-style: none;
   margin: 0;
   padding: 0;
   border-top: 2px solid var(--ink);
 }
-.records li {
+.record-track {
+  position: relative;
+  text-align: left;
+  text-transform: none;
+  width: 100%;
   display: grid;
   align-items: center;
   grid-template-columns: 3.8rem 1fr auto;
   gap: 0.8rem;
-  padding: 0.38rem 0.2rem;
+  padding: .6rem 1.15rem .6rem .2rem;
   border-bottom: 1px solid var(--rule);
 }
 .records li svg {
@@ -1345,7 +1350,7 @@ td small {
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 370px), (min-width: 800px) and (max-width: 935px) {
-  .records li {
+  .record-track {
     grid-template-columns: 2.8rem 1fr auto;
     gap: 0.45rem;
   }
@@ -2133,7 +2138,57 @@ body:has(#replay:not([hidden])) #view:active { cursor: grabbing; }
 }
 
 .records li .times { text-align: right; white-space: nowrap; }
-.records .world { color: var(--red); }
+.record-track:hover, .record-track:focus-visible { background: #fffcf2; }
+.record-track:focus-visible { outline-offset: -3px; }
+.record-track::after {
+  content: '';
+  position: absolute;
+  right: .3rem;
+  width: .44rem;
+  height: .44rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.record-track small { letter-spacing: 0; line-height: 1.28; }
+.record-track.world-best .times, .record-track.world-best .world,
+.world-best .lap-clock { color: #b32415; }
+.record-heading { display: flex; align-items: center; gap: 1.1rem; }
+.record-heading svg { width: 24%; height: auto; flex: none; stroke-width: 4; color: var(--red); }
+.record-heading h3 { font-size: clamp(1.7rem, 3.4vw, 3.6rem); overflow-wrap: anywhere; }
+.record-results { display: grid; gap: 1.45rem; }
+.record-results section { display: grid; gap: .55rem; }
+.record-results h2 { font-size: .92rem; letter-spacing: .16em; margin: 0; }
+.lap-list li {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6em;
+  padding: .78rem .2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.lap-list .place { text-align: center; font: 1.5rem/1 Grid, Impact, sans-serif; }
+.lap-list li:first-child .place { padding: .28rem 0; color: var(--paper); background: var(--ink); }
+.lap-list .lap-who b { letter-spacing: .08em; }
+.lap-list .lap-who em {
+  display: inline-block;
+  margin-left: .5em;
+  font: normal .74rem Barlow, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: .18em .42em;
+  color: white;
+  background: var(--ink);
+}
+.lap-list .world-best .lap-who em, .lap-list .world-best .place { background: #b32415; color: white; }
+.lap-list small { display: block; font: .9rem/1.3 Barlow, sans-serif; color: var(--muted); margin-top: .2rem; }
+.lap-clock { font: 1.55rem/1 Grid, Impact, sans-serif; text-align: right; }
+@media (max-width: 500px), (min-width: 800px) and (max-width: 970px) {
+  .lap-list li { gap: .4em; grid-template-columns: 1.7em minmax(0, 1fr) auto; }
+  .lap-list small { font-size: .82rem; }
+  .lap-clock { font-size: 1.32rem; }
+  .record-heading h3 { font-size: 2.05rem; }
+}
 .records .times small { font: 0.88rem Barlow, sans-serif; }
 .lapentry .lap-time { font: 3.2rem Grid, Impact, sans-serif; color: var(--red); }
 .lapentry .letters { display: flex; gap: .65rem; margin: .55rem 0; }
@@ -2147,6 +2202,6 @@ body:has(#replay:not([hidden])) #view:active { cursor: grabbing; }
 .lapentry .letters input::selection { color: white; background: var(--red); }
 .lapentry [role=status] { min-height: 1.4em; margin-bottom: .6rem; }
 @media (max-width: 500px) {
-  .records li { grid-template-columns: 2.3rem 1fr auto; gap: .4rem; }
+  .record-track { grid-template-columns: 2.3rem 1fr auto; gap: .4rem; }
   .records li .times small { font-size: .76rem; }
 }
