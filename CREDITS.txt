@@ -7,10 +7,9 @@ Georreferenciación de Tomislav Bacinger y relieve de Mapzen / Tilezen (vendor/T
 Barlow y Barlow Condensed (licencias en vendor).
 Programas históricos de los Grandes Premios. Fuentes por prueba en assets/programmes/sources.json.
 La apertura de siete carreras usa música original generada con Sound.
-La introducción de Jarama incorpora el cartel del Gran Premio de España de 1981.
 El sonido opcional de Indianapolis 500 procede de la grabación de dririthlan
 https://www.youtube.com/watch?v=Ef5osR5Zbdc&t=32s
-Las licencias de las bibliotecas no cubren la grabación, el cartel ni las
+Las licencias de las bibliotecas no cubren la grabación, los carteles ni las
 marcas históricas. Sus derechos corresponden a sus respectivos titulares.
 F1 Golden Era · Grabaciones de motores
 
