@@ -906,8 +906,24 @@ td small {
   }
 }
 @media (max-width: 799px) and (min-height: 480px) {
-  #sheet.config:has([data-key-pref="climate"]) { gap: .85vh; padding-bottom: 1vh; }
-  #sheet.config:has([data-key-pref="climate"]) .mapcard svg { height: min(6rem, 8vh); }
+  body:has(#menu:not([hidden]) .config [data-key-pref="cycle"]) #view {
+    transform: translateY(clamp(-4vh, 29.5vh - 240px, 0px));
+  }
+  #menu:has(.config [data-key-pref="cycle"]) {
+    --config-height: clamp(59%, 480px, 70%);
+  }
+  #menu:has(.config [data-key-pref="cycle"])::before {
+    clip-path: polygon(0 calc(100% - var(--config-height)), 100% calc(96% - var(--config-height)), 100% 100%, 0 100%);
+  }
+  #sheet.config:has([data-key-pref="cycle"]) {
+    top: auto;
+    bottom: 0;
+    height: var(--config-height);
+    gap: .85vh;
+    padding-bottom: 1vh;
+  }
+  .config:has([data-key-pref="cycle"]) label { min-height: 2.67em; }
+  #sheet.config:has([data-key-pref="cycle"]) .mapcard svg { height: min(6rem, 8vh); }
 }
 @media (max-width: 799px), (max-height: 479px) {
   main:before {
@@ -992,6 +1008,20 @@ td small {
   #hud {
     font-size: 9px;
   }
+}
+
+@media (min-width: 640px) and (max-height: 479px) {
+  #sheet.config:has([data-key-pref="cycle"]) {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: .6rem 1.6rem;
+    align-content: safe center;
+  }
+  .config:has([data-key-pref="cycle"]) :is(.kicker, .primary) { grid-column: 1 / -1; }
+  .config:has([data-key-pref="cycle"]) .mapcard { grid-column: 1; }
+  .config:has([data-key-pref="cycle"]) .mapcard svg { height: 5rem; }
+  .config:has([data-key-pref="cycle"]) .mapcard + div { grid-column: 2; grid-row: 2 / 4; }
+  .config:has([data-key-pref="cycle"]) label { min-height: 2.6em; }
 }
 
 .history {
@@ -2123,4 +2153,23 @@ body:has(#replay:not([hidden])) #view:active { cursor: grabbing; }
   .replay-deck { padding-block: .18rem; }
   .replay-hint { font-size: .72rem; }
   .replay-footer { margin-top: .2rem; }
+}
+
+.records li .times { text-align: right; white-space: nowrap; }
+.records .world { color: var(--red); }
+.records .times small { font: 0.88rem Barlow, sans-serif; }
+.lapentry .lap-time { font: 3.2rem Grid, Impact, sans-serif; color: var(--red); }
+.lapentry .letters { display: flex; gap: .65rem; margin: .55rem 0; }
+.lapentry .letters div { display: grid; width: 3.4rem; }
+.lapentry .letters button { background: transparent; padding: .35rem; color: var(--ink); }
+.lapentry .letters input {
+  width: 100%; padding: .2rem 0; text-align: center; border: 0;
+  font: 2.7rem Grid, Impact, sans-serif; color: var(--paper); background: var(--ink);
+}
+.lapentry .letters input:focus { outline: 3px solid var(--red); }
+.lapentry .letters input::selection { color: white; background: var(--red); }
+.lapentry [role=status] { min-height: 1.4em; margin-bottom: .6rem; }
+@media (max-width: 500px) {
+  .records li { grid-template-columns: 2.3rem 1fr auto; gap: .4rem; }
+  .records li .times small { font-size: .76rem; }
 }
