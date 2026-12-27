@@ -1983,6 +1983,20 @@ body:has(#replay:not([hidden])) #view:active { cursor: grabbing; }
 #replay button:disabled { color: #aed7bc; cursor: default; }
 #replay svg { width: 24px; height: 24px; }
 #replay [data-replay="save"]:enabled, #replay [data-replay="play"] { background: var(--red); }
+#replay [data-replay="scenery"] { white-space: nowrap; }
+#replay .replay-header button[data-replay="scenery"][aria-pressed="true"] { background: #eca222; color: var(--ink); }
+@media (max-width: 1000px) {
+  .replay-header:has([data-replay="scenery"]:not([hidden])) .replay-title { display: none; }
+}
+@media (max-width: 610px) {
+  .replay-header:has([data-replay="scenery"]:not([hidden])) .replay-stats,
+  .replay-header:has([data-replay="scenery"]:not([hidden])) [data-replay="save"] svg { display: none; }
+  .replay-header:has([data-replay="scenery"]:not([hidden])) [data-replay="back"] { margin-right: auto; }
+}
+@media (max-width: 380px) {
+  [data-replay="scenery"] svg { display: none; }
+  .replay-header:has([data-replay="scenery"]:not([hidden])) button { padding-inline: .4rem; }
+}
 .replay-deck {
   position: absolute;
   bottom: 0;
